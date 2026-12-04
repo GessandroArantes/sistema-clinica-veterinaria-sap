@@ -1,19 +1,19 @@
 {
-  "name": "biblioteca-dds-27",
+  "name": "sistema-clinica-veterinaria",
   "version": "1.0.0",
-  "description": "Sistema de biblioteca top",
+  "description": "Sistema de Gerenciamento de Clínica Veterinária - SAEP",
   "main": "server.js",
   "scripts": {
-    "test": "server",
+    "start": "node ./server.js",
     "server": "nodemon ./server.js localhost 3000"
   },
   "keywords": [
-    "livros",
-    "biblioteca",
+    "clinica-veterinaria",
+    "saep",
     "dds-27",
     "senai"
   ],
-  "author": "Gregory",
+  "author": "Gessandro de Paula Arantes",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {

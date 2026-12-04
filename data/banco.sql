@@ -1,100 +1,92 @@
--- BANCO DA BIBLIOTECA
+-- BANCO DA CLÍNICA VETERINÁRIA - SAEP
 
--- CRIAR O BANCO 
-CREATE DATABASE db_biblioteca;
+-- EXCLUIR O BANCO SE JÁ EXISTIR E CRIAR NOVO
+DROP DATABASE IF EXISTS saep_db;
+CREATE DATABASE saep_db;
 
 -- UTILIZAR O BANCO
-USE db_biblioteca;
+USE saep_db;
 
 -- CRIAR AS TABELAS
 
--- CRIAR TABELA USUÁRIOS
+-- CRIAR TABELA USUÁRIOS (FUNCIONÁRIOS DA CLÍNICA)
 CREATE TABLE tb_usuarios(
-	id_usuario INT PRIMARY KEY AUTO_INCREMENT,
-    nome VARCHAR(45) NOT NULL,
-    email VARCHAR(45),
-    senha VARCHAR(15),
-    perfil VARCHAR(10)
-);
-
-
--- TABELA LEITOR
-CREATE TABLE tb_leitores(
-	id_leitor INT PRIMARY KEY AUTO_INCREMENT,
+    id_usuario INT PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
-    cpf VARCHAR(15),
-    telefone VARCHAR(15),
-    email VARCHAR(100)
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL
 );
 
-
--- TABELA LIVRO
-CREATE TABLE tb_livros(
-	id_livro INT PRIMARY KEY AUTO_INCREMENT,
-    titulo VARCHAR(100) NOT NULL,
-    autor VARCHAR(100),
-    ano_publicacao DATE,
-	genero VARCHAR(100),
-    esta_disponivel TINYINT
+-- TABELA TUTORES
+CREATE TABLE tb_tutores(
+    id_tutor INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(255) NOT NULL,
+    telefone VARCHAR(20) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL
 );
 
+-- TABELA PETS
+CREATE TABLE tb_pets(
+    id_pet INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    especie VARCHAR(50) NOT NULL,
+    raca VARCHAR(50) NOT NULL,
+    idade INT NOT NULL,
+    id_tutor INT NOT NULL,
+    -- CHAVE ESTRANGEIRA
+    FOREIGN KEY (id_tutor) REFERENCES tb_tutores(id_tutor) ON DELETE CASCADE
+);
 
--- TABELA EMPRÉSTIMO 
-CREATE TABLE tb_emprestimos(
-	id_emprestimo INT PRIMARY KEY AUTO_INCREMENT,
-    dt_emprestimo DATE,
-	dt_previsao_devolucao DATE,      
-	dt_devolucao DATE, 
-    leitor INT,
-    livro INT,
+-- TABELA AGENDAMENTOS
+CREATE TABLE tb_agendamentos(
+    id_agendamento INT PRIMARY KEY AUTO_INCREMENT,
+    data_agendamento DATE NOT NULL,
+    hora_agendamento TIME NOT NULL,
+    servico VARCHAR(100) NOT NULL,
+    id_tutor INT NOT NULL,
+    id_pet INT NOT NULL,
     -- CHAVES ESTRANGEIRAS
-    FOREIGN KEY (leitor) REFERENCES tb_leitores(id_leitor),
-    FOREIGN KEY (livro)  REFERENCES tb_livros(id_livro)
+    FOREIGN KEY (id_tutor) REFERENCES tb_tutores(id_tutor) ON DELETE CASCADE,
+    FOREIGN KEY (id_pet) REFERENCES tb_pets(id_pet) ON DELETE CASCADE
 );
 
-
--- INSERIR INFORMAÇÕES
--- leitores
+-- INSERIR INFORMAÇÕES INICIAIS
+-- usuários (login do sistema)
 INSERT INTO 
-	tb_leitores(nome, cpf, telefone, email)
+    tb_usuarios(nome, email, senha)
 VALUES 
-	("Cristiano", "777", "7777", "cris@gmail.com"),
-	("Ronaldo", "777", "7777", "ronaldo@gmail.com"),
-	("Larissa", "5234", "123456789", "larissa@gmail.com");
+    ("Ana Paula", "ana@clinica.com", "123456"),
+    ("Carlos Eduardo", "carlos@clinica.com", "123456"),
+    ("Beatriz Souza", "beatriz@clinica.com", "123456");
 
--- livros
+-- tutores (CPF e senha criptografados em SHA-256)
 INSERT INTO 
-	tb_livros(titulo, autor, ano_publicacao, genero, esta_disponivel)
-VALUES
-	("Nárnia", "Aslan", "1900-08-25", "Fantasia", 1),	
-	("50 cores", "Fic", "2010-08-25", "Emoção", 1),	
-  	("Dicionário", "Aurélio", "1500-08-25", "Saber", 0);  
-    
--- emprestimos
+    tb_tutores(nome, cpf, telefone, email, senha)
+VALUES 
+    ("Mariana Costa", SHA2("11122233344", 256), "(27) 99911-1111", "mariana@email.com", SHA2("123456", 256)),
+    ("João Pereira", SHA2("22233344455", 256), "(27) 99922-2222", "joao@email.com", SHA2("123456", 256)),
+    ("Fernanda Lima", SHA2("33344455566", 256), "(27) 99933-3333", "fernanda@email.com", SHA2("123456", 256));
+
+-- pets
 INSERT INTO 
-	tb_emprestimos(dt_emprestimo,dt_previsao_devolucao,dt_devolucao,leitor,livro)
+    tb_pets(nome, especie, raca, idade, id_tutor)
 VALUES
-	(CURRENT_DATE(), "2026-12-12", "2026-12-13", 1,2),
-	(CURRENT_DATE(), "2026-12-12", "2026-12-13", 2,3),
-	(CURRENT_DATE(), "2026-12-12", "2026-12-13", 3,1);
-    
-    
--- EXCLUIR TABELAS
--- DROP TABLE tb_usuarios;
+    ("Thor", "Cachorro", "Golden Retriever", 3, 1),
+    ("Mia", "Gato", "Siamês", 2, 2),
+    ("Bob", "Cachorro", "Poodle", 5, 3);
+
+-- agendamentos
+INSERT INTO 
+    tb_agendamentos(data_agendamento, hora_agendamento, servico, id_tutor, id_pet)
+VALUES
+    ("2026-12-01", "09:00:00", "Consulta de Rotina", 1, 1),
+    ("2026-12-01", "14:30:00", "Vacinação V10", 2, 2),
+    ("2026-12-02", "10:00:00", "Banho e Tosa", 3, 3);
 
 -- BUSCAR INFORMAÇÕES
-SELECT * FROM tb_leitores;
-SELECT * FROM tb_livros;
-SELECT * FROM tb_emprestimos;
-
--- JOINS - JUNTAR TABELAS 
-SELECT *
-	FROM tb_emprestimos AS emp
-JOIN 
-	tb_leitores AS le
-ON 
-	emp.leitor = le.id_leitor -- iguala o campo pelo nome das colunas
-JOIN
-	tb_livros AS li
-ON
-	emp.livro = li.id_livro; -- aqui também
+SELECT * FROM tb_usuarios;
+SELECT * FROM tb_tutores;
+SELECT * FROM tb_pets;
+SELECT * FROM tb_agendamentos;

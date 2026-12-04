@@ -1,0 +1,50 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="text-center"> 
+            AGENDAMENTOS (ORDENADOS POR DATA E HORA) 
+        </h1>
+
+        <!-- TABELA COM OS DADOS DOS AGENDAMENTOS -->
+        <table class="table mt-5 table-bordered border-danger theme-danger fg-primary">
+            <thead>
+                <tr>
+                    <th scope="col"> Data / Hora </th>
+                    <th scope="col"> Serviço </th>
+                    <th scope="col"> Pet (Espécie / Raça / Idade) </th>
+                    <th scope="col"> Tutor (Telefone / Email) </th>
+                    <th scope="col"> Alterar Data </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% listaAgendamentos.forEach( ag => { %>
+                    <tr>
+                        <td> <strong><%= ag.data_formatada %></strong> às <%= ag.hora_agendamento %> </td>
+                        <td> <%= ag.servico %> </td>
+                        <td> <%= ag.nome_pet %> (<%= ag.especie %> - <%= ag.raca %>, <%= ag.idade %>a) </td>
+                        <td> <%= ag.nome_tutor %> <br> <small><%= ag.telefone_tutor %> | <%= ag.email_tutor %></small> </td>
+                        <td>
+                            <form action="/agendamentos/editar/<%= ag.id_agendamento %>" method="post" class="d-flex gap-2">
+                                <input 
+                                    type="date" 
+                                    name="data_agendamento" 
+                                    value="<%= ag.data_iso %>" 
+                                    class="form-control" 
+                                    required
+                                >
+                                <button type="submit" class="btn-solid theme-warning"> 
+                                    Salvar 
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+    </main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>

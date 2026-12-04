@@ -22,12 +22,13 @@ app.set("views", path.join(__dirname, "../client/views") )
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 
-// CONFIGURAÇÃO DO EXPRESS-SESSION
+// CONFIGURAÇÃO DO EXPRESS-SESSION (com expiração de 30 min exigida na prova)
 const session = require("express-session")
 app.use(session({ 
     secret: 'cr7',
     resave: false,
-    saveUninitialized: false
+    saveUninitialized: false,
+    cookie: { maxAge: 30 * 60 * 1000 }
 }))
 
 // DISPONIBILIZA O USUÁRIO DA SESSÃO PARA O EJS USAR
@@ -37,25 +38,44 @@ app.use((req, res, next) => {
     next();
 })
 
+// MIDDLEWARE PARA PROTEGER AS PÁGINAS INTERNAS
+function verificarAuth(req, res, next) {
+    if (req.session && req.session.usuario) {
+        return next();
+    }
+    return res.redirect("/login");
+}
+
 app.get("/login", (req, res) => {
     // DESTRUIR A SESSÃO ATIVA
     if( req.session?.usuario){
         req.session.destroy()
     }
-    res.render('login')
+    res.render('login', { erro: null })
+})
+
+app.get("/logout", (req, res) => {
+    req.session.destroy(() => {
+        res.redirect("/login")
+    })
 })
 
 // CRIAÇÃO DAS ROTAS
-// IMPORTAR AS ROTAS DE USUÁRIO
+// IMPORTAR AS ROTAS DO SISTEMA
 const usuarioRoutes = require("./routes/usuarioRoutes.js")
-app.use("/usuarios", usuarioRoutes)
+const tutorRoutes = require("./routes/tutorRoutes.js")
+const petRoutes = require("./routes/petRoutes.js")
+const agendamentoRoutes = require("./routes/agendamentoRoutes.js")
 
-// ROTAS PÚBLICAS
-app.get("/", (req, res) => {
+app.use("/usuarios", usuarioRoutes)
+app.use("/tutores", verificarAuth, tutorRoutes)
+app.use("/pets", verificarAuth, petRoutes)
+app.use("/agendamentos", verificarAuth, agendamentoRoutes)
+
+// ROTA PRINCIPAL PROTEGIDA
+app.get("/", verificarAuth, (req, res) => {
     res.render('index')
 })
-
-
 
 // TRAZ AS CONFIGURAÇÕES DO BANCO
 const pool = require("./config/db.js");
@@ -80,4 +100,3 @@ const pool = require("./config/db.js");
         }
     }
 )()
-

@@ -1,0 +1,82 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+<main class="container my-2 flex-grow-1">
+  <h1 class="fg-accent fs-6x1">EDIÇÃO DE TUTOR</h1>
+
+  <div class="d-flex flex-column">
+    <form
+      action="/tutores/editar/<%= tutorEditado.id_tutor %>"
+      method="post"
+    >
+      <!-- CAIXINHA DE NOME -->
+      <div class="form-group">
+        <label for="nome"> Nome: </label>
+        <input
+          type="text"
+          name="nome"
+          id="nome"
+          class="form-control"
+          required
+          value="<%= tutorEditado.nome %>"
+        />
+      </div>
+
+      <!-- CAIXINHA DE TELEFONE -->
+      <div class="form-group mt-2">
+        <label for="telefone"> Telefone: </label>
+        <input
+          type="text"
+          name="telefone"
+          id="telefone"
+          class="form-control"
+          required
+          value="<%= tutorEditado.telefone %>"
+        />
+      </div>
+
+      <!-- CAIXINHA DE EMAIL -->
+      <div class="form-group mt-2">
+        <label for="email"> Email: </label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          class="form-control"
+          required
+          value="<%= tutorEditado.email %>"
+        />
+      </div>
+
+      <!-- CAIXINHA DE CPF -->
+      <div class="form-group mt-2">
+        <label for="cpf"> Novo CPF (deixe em branco para manter o atual): </label>
+        <input
+          type="text"
+          name="cpf"
+          id="cpf"
+          class="form-control"
+        />
+      </div>
+
+      <!-- CAIXINHA DE SENHA -->
+      <div class="form-group mt-2">
+        <label for="senha"> Nova Senha (deixe em branco para manter a atual): </label>
+        <input
+          type="password"
+          name="senha"
+          id="senha"
+          class="form-control"
+        />
+      </div>
+
+      <!-- BOTÃO DE ENVIO -->
+      <button type="submit" class="btn-subtle theme-success mt-3">
+        Confirmar
+      </button>
+    </form>
+  </div>
+</main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>

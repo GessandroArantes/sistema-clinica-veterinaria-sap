@@ -1,0 +1,44 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="text-center"> 
+            PETS CADASTRADOS 
+        </h1>
+
+        <!-- BOTÃO PARA PÁGINA DE CADASTRO -->
+        <a href="/pets/cadastrar">
+            <button class="btn-solid theme-accent"> + Novo Pet </button>
+        </a>
+
+        <!-- TABELA COM OS DADOS DOS PETS -->
+        <table class="table mt-5 table-bordered border-danger theme-danger fg-primary">
+            <thead>
+                <tr>
+                    <th scope="col"> Id </th>
+                    <th scope="col"> Nome </th>
+                    <th scope="col"> Espécie </th>
+                    <th scope="col"> Raça </th>
+                    <th scope="col"> Idade </th>
+                    <th scope="col"> Tutor Responsável </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% listaPets.forEach( pet => { %>
+                    <tr>
+                        <td> <%= pet.id_pet %> </td>
+                        <td> <%= pet.nome %> </td>
+                        <td> <%= pet.especie %> </td>
+                        <td> <%= pet.raca %> </td>
+                        <td> <%= pet.idade %> ano(s) </td>
+                        <td> <%= pet.nome_tutor %> </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+    </main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>

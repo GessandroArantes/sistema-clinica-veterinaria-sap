@@ -1,0 +1,72 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="text-center"> 
+            GERENCIAMENTO DE TUTORES 
+        </h1>
+
+        <div class="d-flex justify-content-between align-items-center my-3 gap-2">
+            <!-- BOTÃO PARA PÁGINA DE CADASTRO -->
+            <a href="/tutores/cadastrar">
+                <button class="btn-solid theme-accent"> + Novo Tutor </button>
+            </a>
+
+            <!-- FORMULÁRIO DE BUSCA (EXIGÊNCIA DA PROVA) -->
+            <form action="/tutores" method="GET" class="d-flex gap-2">
+                <input 
+                    type="text" 
+                    name="busca" 
+                    value="<%= busca %>" 
+                    class="form-control" 
+                    placeholder="Buscar por nome, email ou telefone..."
+                >
+                <button type="submit" class="btn-solid theme-warning"> Buscar </button>
+            </form>
+        </div>
+
+        <!-- TABELA COM OS DADOS DOS TUTORES -->
+        <table class="table mt-4 table-bordered border-danger theme-danger fg-primary">
+            <thead>
+                <tr>
+                    <th scope="col"> Id </th>
+                    <th scope="col"> Nome </th>
+                    <th scope="col"> Telefone </th>
+                    <th scope="col"> Email </th>
+                    <th scope="col"> CPF (SHA-256) </th>
+                    <th scope="col"> Ações </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% listaTutores.forEach( tutor => { %>
+                    <tr>
+                        <td> <%= tutor.id_tutor %> </td>
+                        <td> <%= tutor.nome %> </td>
+                        <td> <%= tutor.telefone %> </td>
+                        <td> <%= tutor.email %> </td>
+                        <td> <code><%= tutor.cpf.substring(0, 16) %>...</code> </td>
+                        <td class="d-flex justify-content-center gap-3">
+                            <!-- BOTÃO DE EDITAR -->
+                            <a href="/tutores/editar/<%= tutor.id_tutor %>">
+                                <button class="btn-solid theme-warning"> 
+                                    Editar 
+                                </button>
+                            </a>
+
+                            <!-- BOTÃO DE EXCLUIR -->
+                            <form 
+                                action="/tutores/deletar/<%= tutor.id_tutor %>" method="post"
+                                onsubmit="return confirm('Deseja realmente excluir esse tutor?')">
+                                <button type="submit" class="btn-solid theme-danger"> Excluir </button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+    </main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>

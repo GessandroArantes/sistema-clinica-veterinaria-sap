@@ -3,22 +3,28 @@
 
     <main class="container my-2 flex-grow-1">
         <h1 class="text-center"> 
-            ESTOU NA PÁGINA DE LOGIN 
+            LOGIN - CLÍNICA VETERINÁRIA
         </h1>
+
+        <% if (typeof erro !== 'undefined' && erro) { %>
+            <div class="alert alert-danger text-center my-2">
+                <%= erro %>
+            </div>
+        <% } %>
 
         <div class="d-flex flex-column">
             <form action="/usuarios/login" method="post">
                 <!-- CAIXINHA DE EMAIL -->
                 <div class="form-group">
                     <label for="email"> Email: </label>
-                    <input type="email" name="email" id="email" required>
+                    <input type="email" name="email" id="email" class="form-control" required>
                 </div>
 
                 <!-- CAIXINHA DE SENHA -->
-                 <div class="form-group">
+                <div class="form-group mt-2">
                     <label for="senha"> Senha: </label>
-                    <input type="password" name="senha" id="senha" required>
-                 </div>
+                    <input type="password" name="senha" id="senha" class="form-control" required>
+                </div>
 
                 <!-- BOTÃO DE ENVIO -->
                 <button type="submit" class="btn-subtle theme-accent mt-3"> 

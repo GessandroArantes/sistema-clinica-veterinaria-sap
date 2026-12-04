@@ -1,0 +1,58 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="fg-accent fs-6x1"> 
+            CADASTRO DE PET 
+        </h1>
+
+        <div class="d-flex flex-column">
+            <form action="/pets/cadastrar" method="post">
+                
+                <!-- CAIXINHA DE NOME -->
+                <div class="form-group">
+                    <label for="nome"> Nome do Pet: </label>
+                    <input type="text" name="nome" id="nome" class="form-control" required>
+                </div>
+
+                <!-- CAIXINHA DE ESPÉCIE -->
+                <div class="form-group mt-2">
+                    <label for="especie"> Espécie: </label>
+                    <input type="text" name="especie" id="especie" class="form-control" required>
+                </div>
+
+                <!-- CAIXINHA DE RAÇA -->
+                <div class="form-group mt-2">
+                    <label for="raca"> Raça: </label>
+                    <input type="text" name="raca" id="raca" class="form-control" required>
+                </div>
+
+                <!-- CAIXINHA DE IDADE -->
+                <div class="form-group mt-2">
+                    <label for="idade"> Idade (anos): </label>
+                    <input type="number" name="idade" id="idade" min="0" class="form-control" required>
+                </div>
+
+                <!-- SELECT DE TUTOR RESPONSÁVEL -->
+                <div class="form-group mt-2">
+                    <label for="id_tutor"> Tutor Responsável: </label>
+                    <select name="id_tutor" id="id_tutor" class="form-control" required>
+                        <option value="">Selecione um tutor...</option>
+                        <% listaTutores.forEach( tutor => { %>
+                            <option value="<%= tutor.id_tutor %>">
+                                <%= tutor.nome %> (<%= tutor.email %>)
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <!-- BOTÃO DE ENVIO -->
+                <button type="submit" class="btn-subtle theme-success mt-3"> 
+                    Cadastrar 
+                </button>                
+            </form>
+        </div>
+    </main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>

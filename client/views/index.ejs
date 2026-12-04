@@ -2,9 +2,19 @@
 <%- include('partials/header') %>
 
     <main class="container my-2 flex-grow-1">
-        <h1> 
-            ESTOU NA PÁGINA DE INDEX 
+        <h1 class="text-center mb-4"> 
+            SISTEMA DA CLÍNICA VETERINÁRIA
         </h1>
+
+        <% if (usuario) { %>
+            <p class="text-center fs-5">Bem-vindo(a), <strong><%= usuario.nome %></strong>!</p>
+        <% } %>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <a href="/tutores" class="btn btn-primary">Gerenciar Tutores</a>
+            <a href="/pets" class="btn btn-success">Gerenciar Pets</a>
+            <a href="/agendamentos" class="btn btn-warning">Ver Agendamentos</a>
+        </div>
     </main>
 
 <!-- IMPORTAÇÃO DO FOOTER -->
